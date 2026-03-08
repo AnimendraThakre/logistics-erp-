@@ -13,7 +13,7 @@ const statusLabels = {
 
 export default function OperationsDashboard() {
   const [activeTab, setActiveTab] = useState('new');
-  const [refresh, setRefresh] = useState(0);
+  const [, setRefresh] = useState(0);
   const [showAssign, setShowAssign] = useState(null);
   const [showHandover, setShowHandover] = useState(null);
   const [selectedTransporter, setSelectedTransporter] = useState('');

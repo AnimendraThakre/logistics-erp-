@@ -3,7 +3,7 @@ import { transporters, addTransporter } from '../../data/mockData';
 
 export default function TransporterNetwork() {
   const [showForm, setShowForm] = useState(false);
-  const [refresh, setRefresh] = useState(0);
+  const [, setRefresh] = useState(0);
   const [form, setForm] = useState({
     name: '',
     city: '',

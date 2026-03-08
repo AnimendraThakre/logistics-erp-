@@ -24,7 +24,7 @@ function getNextStatus(current) {
 
 export default function TransporterDashboard() {
   const { user } = useAuth();
-  const [refresh, setRefresh] = useState(0);
+  const [, setRefresh] = useState(0);
 
   // Find the transporter ID from mock data based on user
   const transporter = transporters.find(t => t.name === user.company || t.name === user.name) || transporters[0];

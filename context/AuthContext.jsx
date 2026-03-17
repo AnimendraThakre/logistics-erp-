@@ -33,12 +33,25 @@ export function AuthProvider({ children }) {
     return newUser;
   };
 
+  const googleLogin = () => {
+    const googleUser = {
+      id: 100,
+      name: 'Google User',
+      email: 'user@gmail.com',
+      role: 'manufacturer',
+      company: 'Google Authenticated',
+      status: 'active',
+    };
+    setUser(googleUser);
+    return googleUser;
+  };
+
   const logout = () => {
     setUser(null);
   };
 
   return (
-    <AuthContext.Provider value={{ user, login, signup, logout }}>
+    <AuthContext.Provider value={{ user, login, signup, googleLogin, logout }}>
       {children}
     </AuthContext.Provider>
   );

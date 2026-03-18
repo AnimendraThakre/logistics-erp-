@@ -33,11 +33,11 @@ export function AuthProvider({ children }) {
     return newUser;
   };
 
-  const googleLogin = () => {
+  const googleLogin = (email = 'user@gmail.com', name = 'Google User') => {
     const googleUser = {
-      id: 100,
-      name: 'Google User',
-      email: 'user@gmail.com',
+      id: 100 + Math.floor(Math.random() * 1000),
+      name,
+      email,
       role: 'manufacturer',
       company: 'Google Authenticated',
       status: 'active',

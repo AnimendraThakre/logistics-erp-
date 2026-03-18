@@ -13,6 +13,7 @@ export default function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [role, setRole] = useState('manufacturer');
+  const [showGoogleModal, setShowGoogleModal] = useState(false);
   const { login, googleLogin } = useAuth();
   const navigate = useNavigate();
 
@@ -23,7 +24,12 @@ export default function Login() {
   };
 
   const handleGoogleSignIn = () => {
-    googleLogin();
+    setShowGoogleModal(true);
+  };
+
+  const selectGoogleAccount = (accountEmail, accountName) => {
+    googleLogin(accountEmail, accountName);
+    setShowGoogleModal(false);
     navigate('/manufacturer/dashboard');
   };
 
@@ -92,6 +98,44 @@ export default function Login() {
           Sign in with Gmail
         </button>
       </div>
+
+      {/* Google Account Selection Modal */}
+      {showGoogleModal && (
+        <div className="modal-overlay" onClick={() => setShowGoogleModal(false)}>
+          <div className="modal" onClick={e => e.stopPropagation()}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
+              <h2 style={{ margin: 0 }}>Sign in with Google</h2>
+              <button 
+                onClick={() => setShowGoogleModal(false)}
+                style={{ background: 'none', border: 'none', fontSize: '20px', cursor: 'pointer', color: 'var(--color-text-secondary)', padding: '0 8px' }}
+              >
+                ✕
+              </button>
+            </div>
+            <p style={{ color: 'var(--color-text-secondary)', fontSize: '14px', marginBottom: '20px' }}>
+              Choose an account to continue to FLEET1
+            </p>
+            
+            <div className="google-account-list">
+              <div className="google-account-item" onClick={() => selectGoogleAccount('manufacturer@gmail.com', 'Rajesh Kumar')}>
+                <div className="google-avatar" style={{ background: '#4285F4' }}>R</div>
+                <div className="google-account-info">
+                  <span className="google-account-name">Rajesh Kumar</span>
+                  <span className="google-account-email">manufacturer@gmail.com</span>
+                </div>
+              </div>
+              
+              <div className="google-account-item" onClick={() => selectGoogleAccount('user@gmail.com', 'Test User')}>
+                <div className="google-avatar" style={{ background: '#34A853' }}>T</div>
+                <div className="google-account-info">
+                  <span className="google-account-name">Test User</span>
+                  <span className="google-account-email">user@gmail.com</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

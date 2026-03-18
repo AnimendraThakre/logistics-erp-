@@ -7,9 +7,6 @@ export default function CreateShipment() {
   const { user } = useAuth();
   const navigate = useNavigate();
   const [form, setForm] = useState({
-    pickupAddress: '',
-    pickupCity: '',
-    pickupContact: user?.name || '',
     receiverName: '',
     receiverAddress: '',
     destinationCity: '',
@@ -26,9 +23,9 @@ export default function CreateShipment() {
   const handleSubmit = (e) => {
     e.preventDefault();
     const pickup = {
-      address: form.pickupAddress,
-      city: form.pickupCity,
-      contactPerson: form.pickupContact,
+      address: '',
+      city: '',
+      contactPerson: user?.name || '',
     };
     const delivery = {
       receiverName: form.receiverName,
@@ -53,24 +50,6 @@ export default function CreateShipment() {
       </div>
 
       <form onSubmit={handleSubmit}>
-        <div className="form-section">
-          <h3>📍 Pickup Details</h3>
-          <div className="form-group">
-            <label>Pickup Address</label>
-            <input name="pickupAddress" value={form.pickupAddress} onChange={handleChange} placeholder="Enter full pickup address" required />
-          </div>
-          <div className="form-row">
-            <div className="form-group">
-              <label>City</label>
-              <input name="pickupCity" value={form.pickupCity} onChange={handleChange} placeholder="Pickup city" required />
-            </div>
-            <div className="form-group">
-              <label>Contact Person</label>
-              <input name="pickupContact" value={form.pickupContact} onChange={handleChange} placeholder="Contact name" required />
-            </div>
-          </div>
-        </div>
-
         <div className="form-section">
           <h3>📦 Delivery Details</h3>
           <div className="form-row">

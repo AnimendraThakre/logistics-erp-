@@ -47,7 +47,7 @@ export default function Layout() {
     <div className="app-layout">
       <aside className="sidebar">
         <div className="sidebar-brand">
-          <h2>LogiERP</h2>
+          <h2>FLEET1</h2>
           <span>{roleLabels[user.role]} Panel</span>
         </div>
         <nav className="sidebar-nav">
@@ -71,7 +71,7 @@ export default function Layout() {
       </aside>
       <div className="main-wrapper">
         <header className="header">
-          <div className="header-title">Logistics Aggregator ERP</div>
+          <div className="header-title"></div>
           <div className="header-user">
             <span>{user.name}</span>
             <span style={{ fontSize: '12px', background: 'var(--color-primary-light)', color: 'var(--color-primary)', padding: '3px 8px', borderRadius: '12px' }}>
